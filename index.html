@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devolutiva Mauro Henrique — Invictus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #1a1a26;
+    --border: #1e1e2e;
+    --accent: #c8a44e;
+    --accent-light: #e8c96e;
+    --accent-dark: #a8842e;
+    --text: #e8e8ed;
+    --text-muted: #8888a0;
+    --text-dim: #555568;
+    --green: #34d399;
+    --green-bg: rgba(52,211,153,0.08);
+    --red: #f87171;
+    --red-bg: rgba(248,113,113,0.08);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96,165,250,0.08);
+    --orange: #fb923c;
+    --orange-bg: rgba(251,146,60,0.08);
+    --purple: #a78bfa;
+    --purple-bg: rgba(167,139,250,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(200,164,78,0.04) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .hero-meta-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin-bottom: 48px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(200,164,78,0.2);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .card-icon.gold { background: rgba(200,164,78,0.12); }
+  .card-icon.green { background: var(--green-bg); }
+  .card-icon.blue { background: var(--blue-bg); }
+  .card-icon.orange { background: var(--orange-bg); }
+  .card-icon.purple { background: var(--purple-bg); }
+  .card-icon.red { background: var(--red-bg); }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .card-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .card p, .card li {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 6px 0;
+    padding-left: 24px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* DIAGNOSTIC GRID */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .diag-grid { grid-template-columns: 1fr; }
+  }
+
+  .diag-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .diag-item .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .tag.force { background: var(--green-bg); color: var(--green); }
+  .tag.risk { background: var(--red-bg); color: var(--red); }
+  .tag.opp { background: var(--blue-bg); color: var(--blue); }
+  .tag.gap { background: var(--orange-bg); color: var(--orange); }
+
+  .diag-item h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .diag-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-phase {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .timeline-detail {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .timeline-detail ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-detail li {
+    padding: 4px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .timeline-detail li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(200,164,78,0.08), rgba(200,164,78,0.02));
+    border: 1px solid rgba(200,164,78,0.2);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin: 40px 0;
+  }
+
+  .highlight-box .big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .highlight-box .big-label {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* CYCLE */
+  .cycle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+
+  .cycle-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 160px;
+  }
+
+  .cycle-step .step-num {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .cycle-step h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .cycle-step p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .cycle-arrow {
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .cycle { flex-direction: column; }
+    .cycle-arrow { transform: rotate(90deg); }
+  }
+
+  /* POSITIONING */
+  .pos-before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 640px) {
+    .pos-before-after { grid-template-columns: 1fr; }
+  }
+
+  .pos-col {
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .pos-col.before {
+    background: var(--red-bg);
+    border: 1px solid rgba(248,113,113,0.15);
+  }
+
+  .pos-col.after {
+    background: var(--green-bg);
+    border: 1px solid rgba(52,211,153,0.15);
+  }
+
+  .pos-col h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .pos-col.before h4 { color: var(--red); }
+  .pos-col.after h4 { color: var(--green); }
+
+  .pos-col ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pos-col li {
+    padding: 6px 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .pos-col.before li::before { content: '✗'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .pos-col.after li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+  }
+
+  .data-table th, .data-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .data-table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .data-table td { color: var(--text-muted); }
+
+  .data-table .highlight { color: var(--accent); font-weight: 700; }
+
+  /* QUOTE */
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: 24px 32px;
+    margin: 32px 0;
+    background: var(--bg-card);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .quote .author {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--accent-dark);
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .footer p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  /* SCROLL ANIM */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">◆ Invictus — Devolutiva Estratégica</div>
+  <h1>Mauro Henrique<span>Diagnóstico de Posicionamento</span></h1>
+  <p class="hero-sub">De personal trainer local a mentor de alta performance para empresários. O mapa completo para sair de R$ 80/hora para protocolos de R$ 10.000 a R$ 20.000.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="number">Natal/RN</div>
+      <div class="label">Base</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="number">R$ 80</div>
+      <div class="label">Ticket Atual</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="number">R$ 15k</div>
+      <div class="label">Ticket Meta</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="number">6 meses</div>
+      <div class="label">Horizonte</div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGNÓSTICO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">01 — Diagnóstico</div>
+    <h2 class="section-title">Onde você está hoje</h2>
+    <p class="section-desc">Análise completa do cenário atual, forças, riscos e oportunidades imediatas.</p>
+
+    <div class="diag-grid">
+      <div class="diag-item">
+        <span class="tag force">Força</span>
+        <h4>Rede de empresários</h4>
+        <p>Você treina os caras mais dinheirados de Natal. Essa rede de contatos é mais valiosa que qualquer estratégia de marketing. Você já tem acesso ao público certo.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag force">Força</span>
+        <h4>Dupla competência</h4>
+        <p>Personal + Coach. Pouquíssimos profissionais no Brasil combinam as duas coisas com propriedade. No Nordeste, praticamente ninguém faz isso.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag risk">Risco</span>
+        <h4>Ruído de posicionamento</h4>
+        <p>Se apresentar como "personal E coach" confunde. O mercado não entende. Você precisa de uma identidade única que integre as duas coisas sem parecer dois profissionais diferentes.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag risk">Risco</span>
+        <h4>Ticket desalinhado</h4>
+        <p>R$ 80/hora com a entrega que você pode dar é suicídio financeiro. Cada hora que você cobra R$ 80, você está ensinando o mercado que seu trabalho vale pouco.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag opp">Oportunidade</span>
+        <h4>Mercado virgem no Nordeste</h4>
+        <p>Não existe nenhum personal trainer no Nordeste posicionado no digital com mentoria premium para empresários. Zero. Quem chegar primeiro, domina.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag opp">Oportunidade</span>
+        <h4>Select como trampolim</h4>
+        <p>Sua presença na mentoria Select (Gia Valério) te dá credibilidade e acesso a uma rede de empreendedores que validam seu posicionamento.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag gap">Lacuna</span>
+        <h4>Sem produto digital</h4>
+        <p>Você não tem nenhum produto estruturado para escalar. Não tem desafio, não tem mentoria empacotada, não tem funil. Tudo depende de hora vendida presencial.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag gap">Lacuna</span>
+        <h4>Presença digital fraca</h4>
+        <p>Sem site, sem funil, sem produto em plataformas. O Instagram sozinho não escala um negócio de mentoria premium. Precisa de estrutura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSICIONAMENTO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">02 — Posicionamento</div>
+    <h2 class="section-title">A virada de chave</h2>
+    <p class="section-desc">Você não é um personal que faz coaching. Você é um estrategista de performance para quem não pode parar.</p>
+
+    <div class="pos-before-after">
+      <div class="pos-col before">
+        <h4>❌ Pare de ser isso</h4>
+        <ul>
+          <li>"Personal trainer em Natal"</li>
+          <li>"Coach de vida e fitness"</li>
+          <li>Vendendo hora por R$ 80</li>
+          <li>Competindo com 500 personals</li>
+          <li>Sendo escolhido por preço</li>
+          <li>Conteúdo genérico de treino</li>
+        </ul>
+      </div>
+      <div class="pos-col after">
+        <h4>✓ Comece a ser isso</h4>
+        <ul>
+          <li>"Mentor de Performance Executiva"</li>
+          <li>"Protocolo corpo + mente para quem lidera"</li>
+          <li>Vendendo transformação por R$ 15k</li>
+          <li>Único no Nordeste nesse nicho</li>
+          <li>Sendo escolhido por resultado</li>
+          <li>Conteúdo de autoridade para empresários</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>"Seu corpo é o ativo mais importante do seu negócio. Se ele quebra, tudo quebra junto."</p>
+      <div class="author">— Posicionamento central da comunicação do Mauro</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon gold">🎯</div>
+        <div>
+          <div class="card-title">Proposta Única de Valor</div>
+          <div class="card-subtitle">O que te diferencia de todo mundo</div>
+        </div>
+      </div>
+      <p>Você não treina o corpo de ninguém. Você <strong>resgata a performance de empresários que esqueceram que o corpo é a máquina que sustenta o negócio</strong>. Protocolo de 6 meses que integra treino, mentalidade, disciplina e networking entre empresários de alta performance — tudo com acompanhamento presencial e digital de quem já treina os maiores de Natal.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon blue">👤</div>
+        <div>
+          <div class="card-title">Seu Cliente Ideal</div>
+          <div class="card-subtitle">Quem paga R$ 10k–R$ 20k sem pestanejar</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Empresário de 35-55 anos</strong> em Natal/RN, faturando R$ 50k+/mês</li>
+        <li>Já tentou academia sozinho e desistiu — precisa de accountability</li>
+        <li>Sente que está perdendo energia, disposição e clareza para decisões</li>
+        <li>Quer resultados rápidos e comprovados — paga bem por isso</li>
+        <li>Valoriza rede de contatos — quer estar perto de outros empresários</li>
+        <li>Não quer "professor de educação física" — quer um parceiro estratégico</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon purple">💬</div>
+        <div>
+          <div class="card-title">Linguagem de Comunicação</div>
+          <div class="card-subtitle">Como falar com esse público</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Nunca diga:</strong> "emagrecimento", "dieta", "shape", "musculação"</li>
+        <li><strong>Sempre diga:</strong> "performance", "protocolo", "energia", "clareza mental", "disciplina"</li>
+        <li><strong>Não é treino</strong> — é Protocolo de Performance Executiva</li>
+        <li><strong>Não é dieta</strong> — é Estratégia Nutricional</li>
+        <li><strong>Não é coaching</strong> — é Mentoria de Alta Performance</li>
+        <li><strong>Conecte corpo e resultado de negócio:</strong> "mais energia = mais faturamento"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- O CICLO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">03 — O Ciclo da Validação</div>
+    <h2 class="section-title">Fazer mal pago → De graça → Bem remunerado</h2>
+    <p class="section-desc">O ciclo que todo expert precisa entender. Você não começa cobrando R$ 15k. Você conquista o direito de cobrar R$ 15k.</p>
+
+    <div class="cycle">
+      <div class="cycle-step">
+        <div class="step-num">🔨</div>
+        <h4>Mal pago</h4>
+        <p>Desafio de R$ 47–97<br>Provar que funciona</p>
+      </div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step">
+        <div class="step-num">🎁</div>
+        <h4>De graça</h4>
+        <p>Primeiros mentorados<br>Trocar por testemunho</p>
+      </div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step">
+        <div class="step-num">💎</div>
+        <h4>Bem remunerado</h4>
+        <p>Mentoria R$ 10k–20k<br>Com prova social real</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>"Você não está cobrando barato porque vale pouco. Está cobrando barato para construir o arsenal de provas que vai te permitir cobrar caro com autoridade."</p>
+      <div class="author">— Patrick Suyti</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRILHA -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">04 — Trilha Estratégica</div>
+    <h2 class="section-title">O passo a passo dos próximos 6 meses</h2>
+    <p class="section-desc">Cada fase tem um objetivo claro. Não pule etapas. A ordem importa.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 1 — Semanas 1 a 2</div>
+        <div class="timeline-title">Criar o Protocolo</div>
+        <div class="timeline-desc">Mescle sua expertise de personal com coaching num único método. Não é "treino + conversa". É um protocolo integrado com nome, estrutura e identidade.</div>
+        <div class="timeline-detail">
+          <ul>
+            <li>Criar o método com nome próprio (ex: "Protocolo Invicto", "Método MH Performance")</li>
+            <li>Definir os pilares: treino, mentalidade, nutrição, disciplina, networking</li>
+            <li>Montar a grade das 24 semanas (6 meses) com entregas claras</li>
+            <li>Documentar o processo: o que o mentorado recebe semana a semana</li>
+            <li>Criar material visual básico: PDF de apresentação, deck de vendas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 2 — Semanas 3 a 4</div>
+        <div class="timeline-title">Lançar o Desafio de Entrada</div>
+        <div class="timeline-desc">Um desafio de 7 dias, ticket de R$ 47 a R$ 97. Objetivo: gerar valor absurdo, criar comunidade e identificar quem tem perfil de mentorado.</div>
+        <div class="timeline-detail">
+          <ul>
+            <li>Formato: 7 dias no WhatsApp com treinos, mentalidade e desafios diários</li>
+            <li>Preço: R$ 47–97 (barreira de entrada, não de lucro)</li>
+            <li>Meta: 30 a 50 participantes no primeiro desafio</li>
+            <li>Conteúdo: treino funcional + meditação/mindset + desafio de disciplina</li>
+            <li>No dia 7: pitch para a mentoria completa de 6 meses</li>
+            <li>Usar sua rede do Select e das academias para divulgar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 3 — Meses 2 a 4</div>
+        <div class="timeline-title">Primeira Turma de Mentoria</div>
+        <div class="timeline-desc">Converter 3 a 5 participantes do desafio em mentorados. Ticket de R$ 5.000 a R$ 8.000 nessa primeira turma. Objetivo: resultado + testemunho.</div>
+        <div class="timeline-detail">
+          <ul>
+            <li>Acompanhamento presencial + digital durante 6 meses</li>
+            <li>Encontros semanais individuais (treino + mentoria)</li>
+            <li>Grupo exclusivo no WhatsApp com os mentorados</li>
+            <li>Conectar os empresários entre si (network como valor agregado)</li>
+            <li>Documentar TUDO: fotos, vídeos, depoimentos, evolução</li>
+            <li>Meta: cada mentorado virar um case de sucesso filmado</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 4 — Meses 4 a 6</div>
+        <div class="timeline-title">Segundo Desafio + Segunda Turma</div>
+        <div class="timeline-desc">Agora com testemunhos reais, depoimentos em vídeo e cases de transformação. O ticket sobe.</div>
+        <div class="timeline-detail">
+          <ul>
+            <li>Segundo desafio com mais autoridade — meta: 50-80 participantes</li>
+            <li>Ticket da mentoria: R$ 10.000 a R$ 15.000</li>
+            <li>Meta: 5 a 8 novos mentorados</li>
+            <li>Agora com prova social: antes/depois + depoimentos em vídeo</li>
+            <li>Começar a produzir conteúdo digital com os resultados</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 5 — Meses 6 a 12</div>
+        <div class="timeline-title">Escala e Novos Produtos</div>
+        <div class="timeline-desc">Com faturamento de R$ 30k–50k/mês validado, abre-se o leque de possibilidades.</div>
+        <div class="timeline-detail">
+          <ul>
+            <li>Terceira turma com ticket de R$ 15.000 a R$ 20.000</li>
+            <li>Criar mentoria para outros personal trainers ("como eu saí de R$ 80/hora para R$ 15k/mentorado")</li>
+            <li>Modelo de franquia ou licenciamento do método</li>
+            <li>Possibilidade de academia própria ou espaço exclusivo</li>
+            <li>Marca própria (suplementos, roupa, app)</li>
+            <li>Digital: curso online, comunidade paga, conteúdo escalável</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCEIRO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">05 — Projeção Financeira</div>
+    <h2 class="section-title">Os números da transformação</h2>
+    <p class="section-desc">Como sair de R$ 5k/mês para R$ 30k–50k/mês em 6 meses, mantendo o presencial rodando.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fonte</th>
+          <th>Hoje</th>
+          <th>Em 6 meses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Personal presencial</td>
+          <td>~R$ 5.000/mês</td>
+          <td>R$ 8.000/mês (menos alunos, ticket maior)</td>
+        </tr>
+        <tr>
+          <td>Desafio (2x por semestre)</td>
+          <td>R$ 0</td>
+          <td class="highlight">R$ 3.000–5.000 por edição</td>
+        </tr>
+        <tr>
+          <td>Mentoria (5-8 mentorados)</td>
+          <td>R$ 0</td>
+          <td class="highlight">R$ 50.000–120.000 por turma</td>
+        </tr>
+        <tr>
+          <td><strong>Total semestral</strong></td>
+          <td><strong>~R$ 30.000</strong></td>
+          <td class="highlight"><strong>R$ 100.000–200.000</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <div class="big-number">10 mentorados × R$ 15k</div>
+      <div class="big-label">= R$ 150.000 em 6 meses — mudança completa de patamar</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEÚDO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">06 — Conteúdo e Autoridade</div>
+    <h2 class="section-title">O que postar a partir de agora</h2>
+    <p class="section-desc">Seu Instagram precisa falar com empresários, não com quem quer emagrecer.</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon green">📱</div>
+        <div>
+          <div class="card-title">Pilares de Conteúdo</div>
+          <div class="card-subtitle">O que publicar toda semana</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Bastidores com empresários:</strong> treinos com seus alunos de maior perfil (com permissão), mostrando a rotina de quem lidera e treina</li>
+        <li><strong>Provocações de mentalidade:</strong> "Você lidera 50 pessoas mas não consegue liderar seu próprio corpo?" — frases de ruptura</li>
+        <li><strong>Resultados e transformações:</strong> antes/depois com narrativa de performance, não de estética</li>
+        <li><strong>Conteúdo educativo:</strong> como o treino impacta decisões, sono, energia, produtividade — linguagem de negócios</li>
+        <li><strong>Network e conexões:</strong> mostrar que seus mentorados se conectam entre si, jantas, eventos</li>
+        <li><strong>Autoridade técnica:</strong> explique seu método, seus protocolos, sua diferença — sem entregar tudo</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon orange">🎬</div>
+        <div>
+          <div class="card-title">Formatos que Funcionam</div>
+          <div class="card-subtitle">Para o seu público</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Reels de 30-60s:</strong> frases de impacto + cena de treino + texto na tela</li>
+        <li><strong>Carrossel educativo:</strong> "5 sinais de que seu corpo está sabotando seu negócio"</li>
+        <li><strong>Stories do dia-a-dia:</strong> bastidores reais, treinos, cafés com mentorados</li>
+        <li><strong>Lives com empresários:</strong> bate-papo sobre rotina, disciplina e performance</li>
+        <li><strong>Depoimentos em vídeo:</strong> nada vende mais que um empresário falando que mudou depois de você</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DESAFIO DETALHADO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">07 — O Desafio</div>
+    <h2 class="section-title">Estrutura do Desafio de 7 Dias</h2>
+    <p class="section-desc">O primeiro produto. Barato pra entrar, absurdo de valor pra quem participa.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Dia</th>
+          <th>Tema</th>
+          <th>Entrega</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">1</td>
+          <td>Diagnóstico Pessoal</td>
+          <td>Autoavaliação: corpo, energia, sono, disciplina. Definição de meta da semana</td>
+        </tr>
+        <tr>
+          <td class="highlight">2</td>
+          <td>Protocolo de Treino</td>
+          <td>Treino funcional de 30 min (vídeo) + explicação de por que empresário precisa treinar diferente</td>
+        </tr>
+        <tr>
+          <td class="highlight">3</td>
+          <td>Mentalidade de Líder</td>
+          <td>Exercício de mindset + áudio de coaching. Disciplina como habilidade de liderança</td>
+        </tr>
+        <tr>
+          <td class="highlight">4</td>
+          <td>Nutrição Estratégica</td>
+          <td>Guia prático: o que comer para ter energia o dia todo sem crash. Sem dieta, sem contagem</td>
+        </tr>
+        <tr>
+          <td class="highlight">5</td>
+          <td>Sono e Recuperação</td>
+          <td>Protocolo de sono para quem não para. Rotina noturna de 20 min</td>
+        </tr>
+        <tr>
+          <td class="highlight">6</td>
+          <td>Desafio de Disciplina</td>
+          <td>24h de protocolo completo: treino + alimentação + mindset + sono. Teste real</td>
+        </tr>
+        <tr>
+          <td class="highlight">7</td>
+          <td>Plano de Ação + Convite</td>
+          <td>Resumo da semana + plano dos próximos 90 dias + convite para mentoria de 6 meses</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top: 24px;">
+      <div class="card-header">
+        <div class="card-icon gold">⚡</div>
+        <div>
+          <div class="card-title">Mecânica do Desafio</div>
+          <div class="card-subtitle">Como rodar na prática</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Plataforma:</strong> grupo de WhatsApp exclusivo (máximo 50 pessoas)</li>
+        <li><strong>Preço:</strong> R$ 47 a R$ 97 (criar barreira mínima de compromisso)</li>
+        <li><strong>Horário:</strong> conteúdo liberado às 6h da manhã (disciplina desde o início)</li>
+        <li><strong>Interação:</strong> você responde dúvidas, comenta, dá feedback personalizado</li>
+        <li><strong>Gamificação:</strong> ranking de participação, prêmio para quem completar tudo</li>
+        <li><strong>Pitch no dia 7:</strong> call ao vivo explicando a mentoria + condição especial para participantes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORIA -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">08 — A Mentoria</div>
+    <h2 class="section-title">Protocolo de Performance Executiva — 6 Meses</h2>
+    <p class="section-desc">O produto principal. Acompanhamento completo de corpo e mente para empresários que querem performar no nível máximo.</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon gold">📋</div>
+        <div>
+          <div class="card-title">O que o mentorado recebe</div>
+          <div class="card-subtitle">Entrega completa de 6 meses</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Treino personalizado:</strong> 3-5x por semana, presencial e/ou online, adaptado à rotina do empresário</li>
+        <li><strong>Sessões de coaching:</strong> quinzenais, focadas em disciplina, mindset e performance pessoal</li>
+        <li><strong>Protocolo nutricional:</strong> com nutricionista parceiro ou orientação direta</li>
+        <li><strong>Protocolo de sono e recuperação:</strong> personalizado por perfil</li>
+        <li><strong>Acesso ao grupo de mentorados:</strong> networking entre empresários que treinam juntos</li>
+        <li><strong>Eventos exclusivos:</strong> jantar mensal dos mentorados, treinos em grupo</li>
+        <li><strong>Acompanhamento por WhatsApp:</strong> suporte direto com Mauro durante todo o programa</li>
+        <li><strong>Relatório mensal de evolução:</strong> métricas de corpo, energia, sono, produtividade</li>
+      </ul>
+    </div>
+
+    <div class="pos-before-after">
+      <div class="pos-col before">
+        <h4>Antes da mentoria</h4>
+        <ul>
+          <li>Sem energia pra reuniões depois das 15h</li>
+          <li>Dormindo mal, ansioso</li>
+          <li>20kg acima do peso ideal</li>
+          <li>Sem disciplina fora do trabalho</li>
+          <li>Autoestima em queda</li>
+        </ul>
+      </div>
+      <div class="pos-col after">
+        <h4>Depois de 6 meses</h4>
+        <ul>
+          <li>Energia o dia todo, mais foco</li>
+          <li>Sono regulado, sem ansiolíticos</li>
+          <li>Corpo transformado, roupa nova</li>
+          <li>Rotina de alta performance instalada</li>
+          <li>Autoestima resgatada, lidera melhor</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUMO AÇÕES -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">09 — Resumo Executivo</div>
+    <h2 class="section-title">Suas próximas ações</h2>
+    <p class="section-desc">O checklist simplificado. Imprima, cole na parede e execute.</p>
+
+    <ul class="checklist">
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Semana 1:</strong> Criar o nome do método e definir os pilares (treino + mentalidade + nutrição + disciplina + networking)</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Semana 2:</strong> Montar a grade do desafio de 7 dias — conteúdo dia a dia</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Semana 3:</strong> Criar arte de divulgação + página de inscrição do desafio (WhatsApp ou formulário)</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Semana 4:</strong> Divulgar o desafio: rede pessoal, Select, academia, Instagram. Meta: 30-50 inscritos</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Semanas 5-6:</strong> Rodar o desafio de 7 dias com entrega absurda de valor</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Semana 6 (dia 7):</strong> Fazer o pitch da mentoria de 6 meses. Meta: 3-5 mentorados a R$ 5k–8k</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Meses 2-4:</strong> Entregar a mentoria com excelência. Documentar TUDO. Filmar depoimentos</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Mês 4:</strong> Segundo desafio com testemunhos reais. Ticket da mentoria: R$ 10k–15k</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Mês 6:</strong> Terceira turma com ticket de R$ 15k–20k. Avaliar lançamento de mentoria para personals</div>
+      </li>
+    </ul>
+
+    <div class="highlight-box" style="margin-top: 48px;">
+      <div class="big-number">Execute. Documente. Escale.</div>
+      <div class="big-label">O Nordeste não tem ninguém nesse espaço. Quem chegar primeiro, domina.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section class="fade-in">
+  <div class="container">
+    <div class="section-label">10 — Dados de Mercado</div>
+    <h2 class="section-title">Por que agora é a hora</h2>
+    <p class="section-desc">O cenário do mercado fitness brasileiro valida 100% dessa estratégia.</p>
+
+    <div class="diag-grid">
+      <div class="diag-item">
+        <span class="tag opp">Mercado</span>
+        <h4>Brasil: 2º maior mercado fitness do mundo</h4>
+        <p>R$ 17 bilhões/ano. Crescimento de +20% ao ano. 15 milhões de alunos ativos. O mercado está aquecido.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag opp">Crescimento</span>
+        <h4>Personal trainers cresceram 32%</h4>
+        <p>Mais profissionais, mais concorrência no genérico. Quem nicha, vence. O segmento premium para empresários não tem competidor no Nordeste.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag force">Ticket</span>
+        <h4>Mentorias high-ticket: R$ 5k a R$ 30k</h4>
+        <p>O mercado brasileiro já pratica esses valores em mentorias de negócios. Você está trazendo o mesmo modelo para performance física + mental.</p>
+      </div>
+      <div class="diag-item">
+        <span class="tag force">Formato</span>
+        <h4>Desafio de 7 dias: formato validado</h4>
+        <p>Kamila Mafra, Nivia Junqueira, Carol Borba — todas usam desafios como entrada de funil. Funciona. Está comprovado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Invictus — Patrick Suyti</div>
+  <p>Devolutiva estratégica preparada em 09/04/2026</p>
+  <p style="margin-top: 8px; color: var(--text-dim);">Este documento é confidencial e exclusivo para Mauro Henrique</p>
+</div>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
